@@ -24,6 +24,9 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .eyebrow{color:var(--soft);font-size:.875rem;font-weight:650;letter-spacing:.06em;margin-bottom:1.5rem}
 .lede{max-width:40rem;margin-top:1.6rem;font-size:clamp(1.05rem,2vw,1.28rem);color:#ede9fe}
 .meta{margin-top:2rem;padding-top:1rem;border-top:1px solid #e5deed;color:var(--soft);font-size:.875rem;font-weight:650;width:fit-content}
+.view-switch{display:inline-flex;gap:2px;background:#f7f2ff;border:1px solid var(--line);border-radius:100px;padding:3px;margin-top:1.5rem;font-size:.875rem}
+.view-switch a,.view-switch span[aria-current]{padding:5px 14px;border-radius:100px;text-decoration:none;font-weight:650}
+.view-switch span[aria-current]{background:var(--violet);color:#fff}
 section{padding-block:clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--line)}
 .section-intro{max-width:46rem;margin-bottom:1.65rem;color:var(--muted)}
 .grid{display:grid;gap:.8rem}
@@ -265,7 +268,7 @@ rect[class*=series]{fill:var(--series)}
 .mock-job .mock-employer{color:var(--plum);font-weight:650}
 .mock-job .mock-category{font-weight:650}
 .mock-job .mock-closing{margin-bottom:.55rem}
-@media print{.topbar,.menu-toggle,.explorer-tabs,.filters,.model,button.download,.skip,#stage-detail,#category-detail{display:none!important}.explorer-panel[hidden]{display:block!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.topbar,.menu-toggle,.explorer-tabs,.filters,.model,button.download,.skip,#stage-detail,#category-detail,.view-switch{display:none!important}.explorer-panel[hidden]{display:block!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -292,6 +295,7 @@ rect[class*=series]{fill:var(--series)}
     <p class="hero-outcome">Find verified roles and stay in control of every application.</p>
     <p class="lede">A self-running pipeline that scans, verifies, tailors and tracks a full job search — built to keep every application honest, deduplicated and verifiable.</p>
     <p class="meta">Daily scans · 10-minute reconciliation · One source of truth</p>
+    <p class="view-switch"><span aria-current="page">Job-seeker view</span><a href="recruiter-view.html">Recruiter view</a></p>
     </div>
     <div class="hero-panel">
       <h2>Pipeline snapshot</h2>

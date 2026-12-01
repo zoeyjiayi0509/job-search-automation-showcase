@@ -14,6 +14,9 @@ nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.875rem}
 .mark{width:26px;height:26px;border-radius:8px;background:var(--violet);display:grid;place-items:center;color:white;font:700 17px var(--serif)}
 a{color:var(--deep);font-weight:650;text-underline-offset:4px;font-size:.875rem}
+.view-switch{display:inline-flex;gap:2px;background:#f7f2ff;border:1px solid var(--line);border-radius:100px;padding:3px;font-size:.875rem}
+.view-switch a,.view-switch span[aria-current]{padding:5px 14px;border-radius:100px;text-decoration:none;font-weight:650}
+.view-switch span[aria-current]{background:var(--violet);color:#fff}
 header{background:linear-gradient(125deg,#faf7ff,#fff 73%);border-bottom:1px solid var(--line);padding:42px 0 30px}
 h1,h2,h3,p{margin:0}
 h1,h2{font-family:var(--serif);font-weight:normal}
@@ -135,7 +138,7 @@ footer{border-top:1px solid var(--line);padding-block:20px}
 </style>
 </head>
 <body>
-<nav aria-label="Showcase"><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true">R</span>Automated Job Search System</span><a href="https://automated-job-search-case-study.racingoleander32.chatgpt.site/">Back to the job-seeker view</a></div></nav>
+<nav aria-label="Showcase"><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true">R</span>Automated Job Search System</span><span class="view-switch"><a href="https://zoeyjiayi0509.github.io/job-search-automation-showcase/">Job-seeker view</a><span aria-current="page">Recruiter view</span></span></div></nav>
 <header><div class="wrap">
 <h1>Recruiter view</h1>
 <p class="snapshot" id="snapshot">Snapshot as of 1 December 2026 — verified aggregate figures</p>
