@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Automated Job Search System</title>
 <style>
-:root{color-scheme:light;--paper:#f6f3e8;--ink:#103a2b;--forest:#102e24;--muted:#476052;--line:#d8ded0;--mint:#cbdfac;--white:#fffdf5}
+:root{color-scheme:light;--paper:#f1f5f9;--ink:#0f172a;--navy:#0b2239;--navy-alt:#102a43;--amber:#d97706;--muted:#475569;--line:#cbd5e1;--light-slate:#e2e8f0;--white:#ffffff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:5rem}
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
 h1,h2,h3,p,dl,dd{margin:0}
 h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1.04}
 h1{font-size:clamp(3.25rem,8.8vw,7.6rem)}
-h1 span{display:block;color:var(--mint)}
+h1 span{display:block;color:var(--light-slate)}
 h2{font-size:clamp(2.35rem,5vw,4rem);margin-bottom:.65rem}
 h3{font-size:1.08rem;line-height:1.35}
 a{color:inherit}
@@ -20,15 +20,10 @@ a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .wrap{width:min(74rem,calc(100% - 3rem));margin-inline:auto}
 .skip{position:absolute;left:1rem;top:1rem;translate:0 -200%;background:var(--white);color:var(--ink);padding:.5rem 1rem;z-index:3}
 .skip:focus{translate:0}
-header,.nav,footer{background:var(--forest);color:var(--paper)}
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.75rem,8vw,8rem) 0 clamp(3.5rem,7vw,6.75rem);background:#102e24;color:#f6f3e8}
-.eyebrow{color:var(--mint);font-size:.875rem;font-weight:650;letter-spacing:.06em;margin-bottom:1.5rem}
-.lede{max-width:40rem;margin-top:1.6rem;font-size:clamp(1.05rem,2vw,1.28rem);color:#eef1e5}
-.meta{margin-top:2rem;padding-top:1rem;border-top:1px solid #b0d8a54f;color:var(--mint);font-size:.875rem;font-weight:650;width:fit-content}
-.nav{position:sticky;top:0;z-index:2;border-block:1px solid #ffffff2b}
-.nav .wrap{display:flex;overflow:auto;scrollbar-width:thin;gap:.25rem}
-.nav a{white-space:nowrap;text-decoration:none;display:block;padding:.85rem .9rem;font-size:.875rem}
-.nav a:hover,.nav a:focus-visible{background:var(--mint);color:var(--forest)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.75rem,8vw,8rem) 0 clamp(3.5rem,7vw,6.75rem);background:#0b2239;color:#f1f5f9}
+.eyebrow{color:var(--light-slate);font-size:.875rem;font-weight:650;letter-spacing:.06em;margin-bottom:1.5rem}
+.lede{max-width:40rem;margin-top:1.6rem;font-size:clamp(1.05rem,2vw,1.28rem);color:#e2e8f0}
+.meta{margin-top:2rem;padding-top:1rem;border-top:1px solid #cbd5e1;color:var(--light-slate);font-size:.875rem;font-weight:650;width:fit-content}
 section{padding-block:clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--line)}
 .section-intro{max-width:46rem;margin-bottom:1.65rem;color:var(--muted)}
 .grid{display:grid;gap:.8rem}
@@ -36,31 +31,31 @@ section{padding-block:clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--line)
 .two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.8rem}
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{padding:clamp(1rem,2.3vw,1.65rem);border:1px solid var(--line);border-radius:.7rem;background:var(--white);transition:background .2s,border-color .2s,translate .2s}
-@media (hover:hover){.card:hover{translate:0 -.22rem;border-color:#829b79;background:#f5f8ec}}
+@media (hover:hover){.card:hover{translate:0 -.22rem;border-color:#64748b;background:#f8fafc}}
 .stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.75rem}
 .stat dt{color:var(--muted);font-weight:550;line-height:1.4}
 .stat-detail,.rule-detail{display:block;margin-top:.45rem;color:var(--muted);font-size:.925rem;font-weight:400;line-height:1.5}
 .stat dd,.count{font:400 clamp(2.5rem,5vw,4.45rem)/1 Georgia,serif;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums}
-.two .stat{background:#e6edd9}
+.two .stat{background:#e2e8f0}
 .two .stat dd{font-size:clamp(2.35rem,4vw,3.6rem)}
 .stages{padding:0;margin:0;list-style:none;counter-reset:stage}
 .stages li{counter-increment:stage}
-.stages li::before{content:counter(stage);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#e2ebd7;font-size:.875rem;font-weight:700;margin-bottom:1.1rem}
+.stages li::before{content:counter(stage);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#e2e8f0;font-size:.875rem;font-weight:700;margin-bottom:1.1rem}
 .stages p,.example p,.rules p{margin-top:.55rem;color:var(--muted)}
-.funnel{background:var(--forest);color:var(--paper);border-radius:1rem;padding:clamp(1.25rem,4vw,3rem)}
-.funnel .section-intro,.bar-detail{color:#d5e5d3}
+.funnel{background:var(--navy);color:var(--paper);border-radius:1rem;padding:clamp(1.25rem,4vw,3rem)}
+.funnel .section-intro,.bar-detail{color:#e2e8f0}
 .bars{display:grid;gap:1.35rem}
 .bar-detail{max-width:46rem;margin-top:.45rem;font-size:.925rem}
 .bar-label{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.4rem}
 .bar-label strong{font:400 1.8rem/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 .track{height:.8rem;border-radius:1rem;background:#ffffff24}
-.fill{display:block;height:100%;width:var(--width);border-radius:inherit;background:var(--mint);transform-origin:left}
-.bar:nth-child(2) .fill{background:#9bc9a0}
-.bar:nth-child(3) .fill{background:#f0d59e}
+.fill{display:block;height:100%;width:var(--width);border-radius:inherit;background:var(--light-slate);transform-origin:left}
+.bar:nth-child(2) .fill{background:#e2e8f0}
+.bar:nth-child(3) .fill{background:#d97706}
 .funnel.ready .fill{animation:grow .9s cubic-bezier(.2,.7,.25,1) both}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .note{margin-top:1.15rem;color:var(--muted);font-size:.9rem}
-.funnel .note{color:#d5e5d3}
+.funnel .note{color:#e2e8f0}
 .examples-note{margin:-.65rem 0 1.25rem}
 .example{display:flex;flex-direction:column;align-items:flex-start}
 .example .company{margin:0 0 .65rem;font-size:.9rem}
@@ -68,49 +63,49 @@ section{padding-block:clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--line)
 .example .location{font-size:.9rem}
 .example-detail{margin-bottom:1.1rem}
 .stages .stage-detail{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line);font-size:.925rem}
-.status{margin-top:auto;border-radius:2rem;background:#e2eedc;padding:.25rem .7rem;font-size:.875rem;font-weight:700}
-.status.interview{background:#f0dfb5}
+.status{margin-top:auto;border-radius:2rem;background:#e2e8f0;padding:.25rem .7rem;font-size:.875rem;font-weight:700}
+.status.interview{background:#e2e8f0}
 .rules{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .rules li{padding:1rem 0;display:grid;grid-template-columns:minmax(13rem,1fr) 2fr;gap:.75rem 2rem;border-bottom:1px solid var(--line)}
 .rules p{margin:0}
 footer{padding-block:2rem;font-size:.9rem}
 footer p{max-width:64rem}
-.download{display:inline-block;margin-top:1rem;font-size:.875rem;color:var(--mint);text-underline-offset:.25em}
+.download{display:inline-block;margin-top:1rem;font-size:.875rem;color:var(--light-slate);text-underline-offset:.25em}
 .download:hover{color:var(--white)}
 @media(max-width:55rem){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:43rem){.three{grid-template-columns:1fr}.rules li{grid-template-columns:1fr}}
-@media(max-width:32rem){.wrap{width:calc(100% - 2rem)}.two,.stages{grid-template-columns:1fr}.nav a{padding-inline:.65rem}}
+@media(max-width:32rem){.wrap{width:calc(100% - 2rem)}.two,.stages{grid-template-columns:1fr}}
 
 .hero-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr);align-items:center;gap:clamp(1.75rem,6vw,6rem)}
 .hero h1{font-size:clamp(3.1rem,7.2vw,7rem)}
 .hero-outcome{margin-top:1.45rem;font-size:clamp(1.25rem,2.5vw,1.7rem);font-weight:650;line-height:1.35}
 .hero .lede{margin-top:.75rem}
-.hero-panel{padding:clamp(1.15rem,3vw,2rem);border:1px solid #b0d8a55c;border-radius:1rem;background:#102e24;box-shadow:0 1rem 3rem #071d1460}
-.hero-panel div{padding:.85rem 0;border-bottom:1px solid #b0d8a540}
+.hero-panel{padding:clamp(1.15rem,3vw,2rem);border:1px solid #cbd5e1;border-radius:1rem;background:#0b2239;box-shadow:0 1rem 3rem #0b223925}
+.hero-panel div{padding:.85rem 0;border-bottom:1px solid #cbd5e1}
 .hero-panel div:first-child{padding-top:0}
 .hero-panel div:last-child{padding-bottom:0;border:0}
-.hero-panel dt{color:var(--mint);font-weight:700}
-.hero-panel dd{color:#eef1e5;font-size:.95rem;margin-top:.25rem}
-#board .dashboard{background:#e6ebdf;border:1px solid var(--line);border-radius:1rem;padding:clamp(.65rem,2.5vw,1.4rem)}
-#board .two .card{background:#d9e6ce}
+.hero-panel dt{color:var(--light-slate);font-weight:700}
+.hero-panel dd{color:#e2e8f0;font-size:.95rem;margin-top:.25rem}
+#board .dashboard{background:#e2e8f0;border:1px solid var(--line);border-radius:1rem;padding:clamp(.65rem,2.5vw,1.4rem)}
+#board .two .card{background:#ffffff}
 .stages.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .stages li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-content:start}
-.stages li:nth-child(even){background:#e6edd9}
+.stages li:nth-child(even){background:#e2e8f0}
 .stages li::before{grid-row:1 / span 3;margin:0}
 .stages li h3,.stages li p{grid-column:2}
 .stages li h3{font-size:1.25rem}
-.automation-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.1rem 1.25rem;background:#e6edd9;border-radius:.75rem;margin-bottom:1.5rem}
+.automation-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.1rem 1.25rem;background:#e2e8f0;border-radius:.75rem;margin-bottom:1.5rem}
 .automation-legend dd{color:var(--muted);font-size:.925rem;margin-top:.4rem}
-.badge{display:inline-block;padding:.25rem .65rem;border-radius:.5rem;background:#dcebd5;color:#103a2b;font-size:.875rem;font-weight:700;line-height:1.4}
-.badge.decision{background:#f0dfb5;color:#49360f}
+.badge{display:inline-block;padding:.25rem .65rem;border-radius:.5rem;background:#e2e8f0;color:#0f172a;font-size:.875rem;font-weight:700;line-height:1.4}
+.badge.decision{background:#e2e8f0;color:#1e293b}
 .pipeline{counter-reset:pipeline;list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
 .pipeline li{position:relative;counter-increment:pipeline;padding:1.1rem 1.2rem 1.1rem 4.1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--white)}
-.pipeline li:nth-child(even){background:#ecf0e5}
-.pipeline li::before{content:counter(pipeline);position:absolute;left:1.1rem;top:1.1rem;display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:50%;background:var(--forest);color:var(--paper);font-weight:700}
+.pipeline li:nth-child(even){background:#ffffff}
+.pipeline li::before{content:counter(pipeline);position:absolute;left:1.1rem;top:1.1rem;display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:50%;background:var(--navy);color:var(--paper);font-weight:700}
 .step-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1rem;margin-bottom:.55rem}
 .pipeline p{max-width:55rem}
 .step-impact{color:var(--muted);margin-top:.25rem;font-size:.925rem}
-.automation-close{margin-top:1.2rem;padding:1rem 1.25rem;background:var(--forest);color:var(--paper);border-radius:.7rem;font-weight:650}
+.automation-close{margin-top:1.2rem;padding:1rem 1.25rem;background:var(--navy);color:var(--paper);border-radius:.7rem;font-weight:650}
 @media(max-width:52rem){.hero-layout{grid-template-columns:1fr}.hero-panel{max-width:42rem}}
 @media(max-width:38rem){.stages.four,.automation-legend{grid-template-columns:1fr}}
 
@@ -118,42 +113,108 @@ footer p{max-width:64rem}
 button,input{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid currentColor;outline-offset:4px}
-.stat:hover .stat-detail,.stat:focus-visible .stat-detail,.stat:focus-within .stat-detail{color:var(--ink);text-decoration:underline;text-decoration-color:#829b79;text-underline-offset:.2em}
-.stat.is-highlighted,.stat:focus-within{border-color:#547c52;box-shadow:inset 0 0 0 1px #547c52;background:#e6edd9}
+.stat:hover .stat-detail,.stat:focus-visible .stat-detail,.stat:focus-within .stat-detail{color:var(--ink);text-decoration:underline;text-decoration-color:#64748b;text-underline-offset:.2em}
+.stat.is-highlighted,.stat:focus-within{border-color:#d97706;box-shadow:inset 0 0 0 1px #d97706;background:#e2e8f0}
 .board-pool{display:block;margin-top:.65rem;font-size:.875rem;font-weight:700;color:var(--ink)}
 #explore{padding-top:clamp(3rem,6vw,5.5rem)}
 .explorer-tabs,.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
-.control{border:1px solid #829b79;border-radius:.55rem;color:var(--ink);background:var(--white);padding:.5rem .85rem;font-weight:650}
-.control:hover{background:#e6edd9}
-.control[aria-selected=true],.control[aria-pressed=true]{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.control{border:1px solid #64748b;border-radius:.55rem;color:var(--ink);background:var(--white);padding:.5rem .85rem;font-weight:650}
+.control:hover{background:#e2e8f0}
+.control[aria-selected=true],.control[aria-pressed=true]{background:var(--navy);color:var(--paper);border-color:var(--navy)}
 .explorer-panel{padding-top:.75rem}
-.snapshot-label{margin:0 0 1rem;color:var(--mint);font-weight:700}
+.snapshot-label{margin:0 0 1rem;color:var(--light-slate);font-weight:700}
 .snapshot-total{margin-bottom:.85rem}
 .bar{position:relative;border:1px solid transparent;border-radius:.65rem;padding:.6rem}
-.bar:has(.bar-choice[aria-pressed=true]){border-color:var(--mint);background:#ffffff0d}
+.bar:has(.bar-choice[aria-pressed=true]){border-color:var(--light-slate);background:#ffffff0d}
 .bar-choice{width:100%;color:inherit;border:0;background:transparent;padding:0;text-align:left}
 .bar-choice::after{content:"";position:absolute;inset:0;border-radius:.65rem}
 .bar:hover .bar-choice{text-decoration:underline;text-underline-offset:.2em}
 .selection{margin-top:1rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
 .selection p{margin-top:.3rem}
 .selection strong{display:block}
-.funnel .selection{background:#ffffff0d;border-color:#b0d8a55c;color:var(--paper)}
-.funnel .selection a{display:inline-block;margin-top:.5rem;color:var(--mint)}
+.funnel .selection{background:#ffffff0d;border-color:#cbd5e1;color:var(--paper)}
+.funnel .selection a{display:inline-block;margin-top:.5rem;color:var(--light-slate)}
 .category-card{position:relative}
 .category-hit{position:absolute;inset:0;border:0;border-radius:inherit;background:transparent;color:inherit}
-.model{margin-top:1.25rem;padding:clamp(1rem,4vw,2rem);border:2px solid #9b7839;border-radius:1rem;background:#faf0d7;color:#49360f}
+.model{margin-top:1.25rem;padding:clamp(1rem,4vw,2rem);border:2px solid #d97706;border-radius:1rem;background:#ffffff;color:#1e293b}
 .model h3{font:400 clamp(1.75rem,4vw,2.65rem)/1.1 Georgia,serif}
 .model p{margin-top:.6rem}
 .model label{display:block;margin-top:1.2rem;font-weight:700}
-.model input{display:block;width:min(100%,34rem);margin:.65rem 0;accent-color:var(--forest)}
+.model input{display:block;width:min(100%,34rem);margin:.65rem 0;accent-color:var(--navy)}
 .model-values{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem}
 .model-values div{padding:.75rem;background:var(--white);border-radius:.5rem}
 .model-values dd{font-size:1.45rem;font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+:root{--sidebar-width:15.5rem;--nav-offset:1.5rem}
+html{scroll-padding-top:var(--nav-offset)}
+h1,h2,h3{color:var(--navy)}
+h1,h2{font-family:system-ui,sans-serif;font-weight:750;letter-spacing:-.05em;line-height:1.08}
+h2{font-size:clamp(1.85rem,3.3vw,2.9rem)}
+main.wrap,footer .wrap{width:min(82rem,calc(100% - clamp(2rem,6vw,6rem)))}
+.workspace{margin-left:var(--sidebar-width);min-width:0}
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:4;width:var(--sidebar-width);overflow:auto;background:var(--navy);color:var(--white);padding:2rem .85rem}
+.skip{z-index:6}
+.sidebar-nav{display:grid;gap:.35rem}
+.sidebar-nav a{padding:.7rem .8rem;border-left:3px solid transparent;border-radius:.35rem;text-decoration:none;font-size:.925rem;font-weight:600}
+.sidebar-nav a:hover,.sidebar-nav a[aria-current]{background:var(--navy-alt)}
+.sidebar-nav a[aria-current]{border-left-color:var(--amber);font-weight:750}
+.sidebar-nav a:focus-visible,.menu-toggle:focus-visible{outline-color:var(--amber);outline-offset:1px}
+.menu-toggle{display:none}
+.hero{margin-top:clamp(1rem,3vw,2.5rem);padding:clamp(1.25rem,4vw,3rem);background:var(--white);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:.85rem;box-shadow:0 .3rem 1.25rem #0b223909}
+.hero-layout{width:100%;grid-template-columns:minmax(0,1.65fr) minmax(13rem,1fr);gap:clamp(1.25rem,3vw,3rem)}
+.hero h1{font-size:clamp(2.1rem,4.2vw,4.3rem)}
+.hero h1 span{color:var(--navy)}
+.hero-panel{background:var(--paper);box-shadow:none}
+.hero-panel dt{color:var(--navy)}
+.hero-panel dd,.meta,.eyebrow,.lede{color:var(--muted)}
+.funnel h2{color:var(--white)}
+.stat dd,.two .stat dd{font-family:system-ui,sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:730;color:var(--navy)}
+.model h3{font:750 clamp(1.55rem,3vw,2.15rem)/1.15 system-ui,sans-serif}
+.example h3{font:700 1.22rem/1.25 system-ui,sans-serif}
+.model-values div{background:var(--paper)}
+#board .two .card,.stages li:nth-child(even),.pipeline li:nth-child(even){background:var(--white)}
+.badge.decision,.status.interview{border-left:3px solid var(--amber)}
+.download,.funnel .selection a{color:var(--white);text-decoration-color:var(--amber);text-decoration-thickness:2px}
+.download:hover,.funnel .selection a:hover{color:var(--amber)}
+footer{background:var(--navy);color:var(--white)}
+@media(max-width:74rem){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:65rem) and (min-width:49.001rem){.hero-layout,.three{grid-template-columns:1fr}}
+@media(max-width:49rem){
+  :root{--nav-offset:4.75rem}
+  .workspace{margin-left:0}
+  .sidebar{position:sticky;inset:0 auto auto;width:100%;padding:.5rem 1rem;overflow:visible;box-shadow:0 .2rem .8rem #0b223925}
+  .sidebar.enhanced .sidebar-nav{display:none}
+  .sidebar.enhanced .sidebar-nav.is-open{display:grid;position:absolute;inset:100% 0 auto;padding:.65rem 1rem 1rem;background:var(--navy);max-height:calc(100dvh - 4rem);overflow:auto}
+  .sidebar.enhanced .menu-toggle{display:inline-flex;align-items:center;gap:.55rem;padding:.35rem .65rem;border:1px solid #64748b;border-radius:.35rem;background:var(--navy-alt);color:var(--white);font-weight:650}
+  .menu-toggle span{font-size:1.25rem;line-height:1}
+}
+@media(max-width:34rem){.four,.stages.four{grid-template-columns:1fr}.hero-layout{grid-template-columns:1fr}}
+.chart,.funnel-chart{margin:0}
+.chart{margin-top:1rem}
+.chart-rows{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.chart-label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600}
+.chart-label strong{color:var(--navy);font-variant-numeric:tabular-nums}
+.chart-track{height:.6rem;margin-top:.25rem;background:var(--light-slate);border-radius:.4rem}
+.chart-track span{display:block;height:100%;width:var(--bar);background:var(--navy-alt);border-radius:inherit}
+.chart figcaption{margin-top:.9rem;color:var(--muted);font-size:.9rem}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="sidebar">
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="dashboard-navigation"><span aria-hidden="true">☰</span> Menu</button>
+  <nav class="sidebar-nav" id="dashboard-navigation" aria-label="Case study sections">
+    <a href="#board" aria-current="location">Board at a glance</a>
+    <a href="#workflow">How it works</a>
+    <a href="#automation">Automation workflow</a>
+    <a href="#explore">Explore the board</a>
+    <a href="#examples">Example entries</a>
+    <a href="#verification">Verification discipline</a>
+  </nav>
+</div>
+<div class="workspace">
+<main id="main" class="wrap">
 <header class="hero">
   <div class="wrap hero-layout">
     <div>
@@ -170,13 +231,7 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
     </dl>
   </div>
 </header>
-<nav class="nav" aria-label="Case study sections">
-  <div class="wrap">
-    <a href="#board">Board</a><a href="#workflow">How it works</a><a href="#automation">Automation workflow</a><a href="#funnel">Funnel</a><a href="#categories">Categories</a><a href="#companies">Companies</a><a href="#examples">Examples</a><a href="#verification">Verification</a>
-  </div>
-</nav>
-<main id="main" class="wrap">
-  <section id="board">
+  <section id="board" tabindex="-1">
     <h2>The board at a glance</h2>
     <p class="section-intro">The board brings opportunities, submitted applications and interviews into one place. Use the snapshot to see the size of the active search, how much was logged recently and how many employers have a checked careers link.</p>
     <div class="dashboard">
@@ -191,8 +246,17 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
       <div class="card stat" tabindex="0"><dt>Employer careers pages verified with a direct URL<span class="stat-detail">Employer careers pages with a checked link that opens the page itself. These give scans a reliable place to start.</span></dt><dd>462</dd></div>
     </dl>
     </div>
+    <figure class="chart card" id="applications-pace" aria-labelledby="applications-pace-title">
+      <h3 id="applications-pace-title">Applications logged by date</h3>
+      <ul class="chart-rows">
+        <li><div class="chart-label"><span>27 Nov 2026</span><strong>32</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 32 / 32)"></span></div></li>
+        <li><div class="chart-label"><span>30 Nov 2026</span><strong>26</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 26 / 32)"></span></div></li>
+        <li><div class="chart-label"><span>1 Dec 2026</span><strong>7</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 7 / 32)"></span></div></li>
+      </ul>
+      <figcaption>The bars show applications logged on the dates shown, for a total of 65. Figures are the live board totals on 1 December 2026.</figcaption>
+    </figure>
   </section>
-  <section id="workflow">
+  <section id="workflow" tabindex="-1">
     <h2>How it works</h2>
     <p class="section-intro">The board supports each decision in the search. Scanning finds options, verification makes them easier to assess, document checks support review, and tracking shows what needs follow-up.</p>
     <ol class="grid four stages" role="list">
@@ -202,7 +266,7 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
       <li class="card"><h3>Track</h3><p>Ten-minute syncs keep the board, the record files and nine overview spaces in step. Email and platform watches catch replies, views and rejections. Rejections are removed from the board and logged with the reason. Expired roles are removed the same way.</p><p class="stage-detail">This keeps the current status in step across records and makes it easier to see what needs follow-up.</p></li>
     </ol>
   </section>
-  <section id="automation">
+  <section id="automation" tabindex="-1">
     <h2>Automation workflow</h2>
     <p class="section-intro">Follow a role from the daily scan to application and follow-up. The badges show where the system acts on its own and where you take the next step.</p>
     <dl class="automation-legend">
@@ -253,7 +317,7 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
     </ol>
     <p class="automation-close">Automation handles scanning, checking and syncing. Every application requires your confirmation before it is submitted.</p>
   </section>
-  <div id="explore">
+  <div id="explore" tabindex="-1">
     <h2>Explore the board</h2>
     <p class="section-intro">Switch between stages, role categories and employer records to explore the verified snapshot.</p>
     <div class="explorer-tabs" role="tablist" aria-label="Explore the board" hidden>
@@ -263,20 +327,22 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
     </div>
   <section id="funnel" class="explorer-panel" role="tabpanel" aria-labelledby="tab-funnel" tabindex="0">
     <div class="funnel">
-      <h2>The funnel</h2>
+      <h2 id="funnel-heading">The funnel</h2>
     <p class="section-intro">The funnel shows where roles sit on the board at the snapshot date. It helps distinguish opportunities still being weighed from applications that have already moved forward.</p>
       <p class="snapshot-label">Real snapshot — live board totals on 1 December 2026</p>
       <p class="snapshot-total">Total roles tracked <strong>297</strong></p>
+      <figure class="funnel-chart" aria-labelledby="funnel-heading">
       <div class="bars">
         <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="considering" data-board="roles-tracked" aria-pressed="false" aria-controls="stage-detail">Considering <strong>198</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 198 / 198)"></span></div><p class="bar-detail">Roles saved for review before an application is sent. This shows the pool of opportunities still open for a decision.</p></div>
         <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="applied" data-board="applications-submitted" aria-pressed="false" aria-controls="stage-detail">Applied <strong>96</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 96 / 198)"></span></div><p class="bar-detail">Roles with a submitted application that are still at the application stage. This shows which roles may need follow-up.</p></div>
         <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="interview" data-board="interviews-in-progress" aria-pressed="false" aria-controls="stage-detail">Interview <strong>3</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 3 / 198)"></span></div><p class="bar-detail">Roles that have advanced to interviews. This shows where attention has shifted to the next step in hiring.</p></div>
       </div>
+        <figcaption class="note">The bars show how the 297 tracked roles are distributed across the funnel stages. Bars are scaled to the largest group. Counts are the live board totals on 1 December 2026.</figcaption>
+      </figure>
       <div class="selection" id="stage-detail" hidden>
         <div aria-live="polite"><strong></strong><p></p></div>
         <a href="#board">See the highlighted board figure</a>
       </div>
-      <p class="note">Bars are scaled to the largest group. Counts are the live board totals on 1 December 2026.</p>
     </div>
     <div class="model" hidden>
       <h3>Modelled — not real</h3>
@@ -302,6 +368,16 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
       <div class="card stat category-card" tabindex="0"><dt>AI Automation<span class="stat-detail">Roles focused on using AI to automate work. This shows the search’s coverage of automation-focused opportunities.</span></dt><dd>17</dd></div>
     </dl>
     <div class="selection" id="category-detail" aria-live="polite" hidden><strong></strong><p></p></div>
+    <figure class="chart card" id="category-chart" aria-labelledby="category-chart-title">
+      <h3 id="category-chart-title">Roles by category</h3>
+      <ul class="chart-rows">
+        <li><div class="chart-label"><span>Business &amp; Data Analysis</span><strong>167</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 167 / 167)"></span></div></li>
+        <li><div class="chart-label"><span>Operations &amp; Administration</span><strong>75</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 75 / 167)"></span></div></li>
+        <li><div class="chart-label"><span>Logistics</span><strong>38</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 38 / 167)"></span></div></li>
+        <li><div class="chart-label"><span>AI Automation</span><strong>17</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 17 / 167)"></span></div></li>
+      </ul>
+      <figcaption>The bars show how the 297 tracked roles are distributed by category. Figures are the live board totals on 1 December 2026.</figcaption>
+    </figure>
   </section>
   <section id="companies" class="explorer-panel" role="tabpanel" aria-labelledby="tab-companies" tabindex="0">
     <h2>The companies list</h2>
@@ -313,9 +389,19 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
       <div class="card stat" tabindex="0"><dt>Excluded (New Zealand)<span class="stat-detail">New Zealand employers marked as excluded. Recording that decision helps avoid reviewing the same employers again.</span></dt><dd>30</dd></div>
     </dl>
     <p class="note">Every change to the list re-syncs to the board, deduplicated, verified URLs only — never guessed.</p>
+    <figure class="chart card" id="companies-chart" aria-labelledby="companies-chart-title">
+      <h3 id="companies-chart-title">Companies list counts</h3>
+      <ul class="chart-rows">
+        <li><div class="chart-label"><span>Main list</span><strong>500</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 500 / 500)"></span></div></li>
+        <li><div class="chart-label"><span>Careers pages verified (within the main list)</span><strong>462</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 462 / 500)"></span></div></li>
+        <li><div class="chart-label"><span>Candidates under review</span><strong>29</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 29 / 500)"></span></div></li>
+        <li><div class="chart-label"><span>Excluded (New Zealand)</span><strong>30</strong></div><div class="chart-track" aria-hidden="true"><span style="--bar:calc(100% * 30 / 500)"></span></div></li>
+      </ul>
+      <figcaption>The main list, candidates under review and excluded employers account for 559 companies on file. The 462 verified careers pages are part of the 500 on the main list. Figures are the live board totals on 1 December 2026.</figcaption>
+    </figure>
   </section>
   </div>
-  <section id="examples">
+  <section id="examples" tabindex="-1">
     <h2>Example entries</h2>
     <p class="section-intro">These entries show what an opportunity looks like on the board. Each records the role, work arrangements and current status so the next action is easy to understand.</p>
     <p class="note examples-note">Company names are anonymised in this showcase; statuses and role types are real.</p>
@@ -331,7 +417,7 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
       <article class="card example"><p class="company">AI transformation consultancy</p><h3>Delivery Consultant</h3><p class="location">Sydney, Full-time</p><p class="example-detail">An interview-stage entry for a delivery role. It shows where the board records that a role has moved forward in the hiring process.</p><span class="status interview">Interview</span></article>
     </div>
   </section>
-  <section id="verification">
+  <section id="verification" tabindex="-1">
     <h2>Verification discipline</h2>
     <p class="section-intro">These rules make the board easier to audit. They show how the system checks job ads, keeps supporting files reliable and preserves manual updates.</p>
     <ul class="rules">
@@ -344,6 +430,7 @@ button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid c
   </section>
 </main>
 <footer><p class="wrap">Automated Job Search System — portfolio case study. Snapshot as of 1 December 2026. Company names are anonymised and no personal information is published on this page. Figures are live board totals on the snapshot date.</p><div class="wrap"><a class="download" href="./index.html" download="index.html">Download index.html</a></div></footer>
+</div>
 <script>
 const funnel = document.querySelector('.funnel');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -382,12 +469,6 @@ tabs.forEach((tab, index) => {
     event.preventDefault();
     showTab(tabs[next]);
     tabs[next].focus();
-  });
-});
-document.querySelectorAll('.nav a').forEach(link => {
-  link.addEventListener('click', () => {
-    const tab = tabs.find(item => '#' + item.getAttribute('aria-controls') === link.hash);
-    if (tab) showTab(tab);
   });
 });
 window.addEventListener('hashchange', followExplorerLink);
@@ -466,6 +547,55 @@ function model() {
 slider.addEventListener('input', model);
 model();
 document.querySelector('.model').hidden = false;
+
+const sidebar = document.querySelector('.sidebar');
+const menuToggle = document.querySelector('.menu-toggle');
+const sidebarNav = document.getElementById('dashboard-navigation');
+const sidebarLinks = [...sidebarNav.querySelectorAll('a')];
+const sidebarSections = sidebarLinks.map(link => document.querySelector(link.hash));
+const mobileSidebar = matchMedia('(max-width: 49rem)');
+
+function setMenu(open) {
+  sidebarNav.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', open);
+}
+
+function refreshSidebar() {
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 2;
+  let active = 0;
+  sidebarSections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= offset) active = index;
+  });
+  const root = document.scrollingElement;
+  if (root.scrollTop > 0 && root.scrollHeight - root.scrollTop - root.clientHeight <= 2) {
+    active = sidebarLinks.length - 1;
+  }
+  sidebarLinks.forEach((link, index) => {
+    if (index === active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+sidebar.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  menuToggle.focus();
+});
+sidebarLinks.forEach((link, index) => link.addEventListener('click', () => {
+  if (!mobileSidebar.matches) return;
+  setMenu(false);
+  sidebarSections[index].focus({preventScroll: true});
+}));
+mobileSidebar.addEventListener('change', () => {
+  setMenu(false);
+  refreshSidebar();
+});
+window.addEventListener('scroll', refreshSidebar, {passive:true});
+window.addEventListener('resize', refreshSidebar);
+new ResizeObserver(refreshSidebar).observe(document.querySelector('.workspace'));
+sidebar.classList.add('enhanced');
+refreshSidebar();
 </script>
 </body>
 </html>
