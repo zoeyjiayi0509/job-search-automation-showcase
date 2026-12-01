@@ -66,6 +66,7 @@ footer{padding-block:2rem;font-size:.9rem}
 footer p{max-width:64rem}
 .download{display:inline-block;margin-top:1rem;font-size:.875rem;color:var(--soft);text-underline-offset:.25em}
 .download:hover{color:var(--white)}
+button.download{cursor:pointer;background:transparent;border:0;padding:0;font-family:inherit}
 @media(max-width:55rem){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:43rem){.three{grid-template-columns:1fr}.rules li{grid-template-columns:1fr}}
 @media(max-width:32rem){.wrap{width:calc(100% - 2rem)}.two,.stages{grid-template-columns:1fr}}
@@ -264,6 +265,7 @@ rect[class*=series]{fill:var(--series)}
 .mock-job .mock-employer{color:var(--plum);font-weight:650}
 .mock-job .mock-category{font-weight:650}
 .mock-job .mock-closing{margin-bottom:.55rem}
+@media print{.topbar,.menu-toggle,.explorer-tabs,.filters,.model,button.download,.skip,#stage-detail,#category-detail{display:none!important}.explorer-panel[hidden]{display:block!important}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -549,7 +551,7 @@ rect[class*=series]{fill:var(--series)}
     </ul>
   </section>
 </main>
-<footer><p class="wrap">Automated Job Search System — portfolio case study. Snapshot as of 1 December 2026. Company names are anonymised and no personal information is published on this page. Figures are live board totals on the snapshot date.</p><div class="wrap"><a class="download" id="download-source" href="./index.html" download="index.html">Download index.html</a></div></footer>
+<footer><p class="wrap">Automated Job Search System — portfolio case study. Snapshot as of 1 December 2026. Company names are anonymised and no personal information is published on this page. Figures are live board totals on the snapshot date.</p><div class="wrap"><button class="download" id="download-pdf" type="button" onclick="window.print()">Download PDF</button></div></footer>
 </div>
 <script>
 const tabs = [...document.querySelectorAll('[role="tab"]')];
