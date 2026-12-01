@@ -8,19 +8,6 @@ and verifiable.
 
 **GitHub Pages:** https://zoeyjiayi0509.github.io/job-search-automation-showcase/
 
-## Two views — 50 / 50
-
-The showcase is two equal halves of the same system:
-
-- **Job-seeker view** (this page) — scan, verify, tailor and track every
-  application from one board.
-  Live: https://zoeyjiayi0509.github.io/job-search-automation-showcase/
-- **Recruiter view** — screen candidates against fixed criteria (work
-  experience, salary, VEVO work rights, background checks) with every verdict
-  explained. Eight fictional sample candidates only; all screening results
-  are simulated.
-  Live: https://zoeyjiayi0509.github.io/job-search-automation-showcase/recruiter-view.html
-
 ## Snapshot — 1 December 2026
 
 | Measure | Value |
@@ -102,6 +89,4 @@ board totals on the snapshot date.
 
 - `index.html` — the complete showcase page (single self-contained file, no
   external images or scripts).
-- `recruiter-view.html` — the recruiter-view companion page (same style,
-  fictional sample candidates, automated screening demo).
 - `data/stats.json` — the verified snapshot figures behind the page.
