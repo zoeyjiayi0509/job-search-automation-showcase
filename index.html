@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automated Job Search System</title>
+<style>
+:root{color-scheme:light;--paper:#f6f3e8;--ink:#103a2b;--forest:#102e24;--muted:#476052;--line:#d8ded0;--mint:#cbdfac;--white:#fffdf5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(3.25rem,8.8vw,7.6rem)}
+h1 span{display:block;color:var(--mint)}
+h2{font-size:clamp(2.35rem,5vw,4rem);margin-bottom:.65rem}
+h3{font-size:1.08rem;line-height:1.35}
+a{color:inherit}
+a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.wrap{width:min(74rem,calc(100% - 3rem));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;translate:0 -200%;background:var(--white);color:var(--ink);padding:.5rem 1rem;z-index:3}
+.skip:focus{translate:0}
+header,.nav,footer{background:var(--forest);color:var(--paper)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(3.75rem,8vw,8rem) 0 clamp(3.5rem,7vw,6.75rem);background:#102e24;color:#f6f3e8}
+.eyebrow{color:var(--mint);font-size:.875rem;font-weight:650;letter-spacing:.06em;margin-bottom:1.5rem}
+.lede{max-width:40rem;margin-top:1.6rem;font-size:clamp(1.05rem,2vw,1.28rem);color:#eef1e5}
+.meta{margin-top:2rem;padding-top:1rem;border-top:1px solid #b0d8a54f;color:var(--mint);font-size:.875rem;font-weight:650;width:fit-content}
+.nav{position:sticky;top:0;z-index:2;border-block:1px solid #ffffff2b}
+.nav .wrap{display:flex;overflow:auto;scrollbar-width:thin;gap:.25rem}
+.nav a{white-space:nowrap;text-decoration:none;display:block;padding:.85rem .9rem;font-size:.875rem}
+.nav a:hover,.nav a:focus-visible{background:var(--mint);color:var(--forest)}
+section{padding-block:clamp(3rem,6vw,5.5rem);border-bottom:1px solid var(--line)}
+.section-intro{max-width:46rem;margin-bottom:1.65rem;color:var(--muted)}
+.grid{display:grid;gap:.8rem}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.8rem}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{padding:clamp(1rem,2.3vw,1.65rem);border:1px solid var(--line);border-radius:.7rem;background:var(--white);transition:background .2s,border-color .2s,translate .2s}
+@media (hover:hover){.card:hover{translate:0 -.22rem;border-color:#829b79;background:#f5f8ec}}
+.stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:.75rem}
+.stat dt{color:var(--muted);font-weight:550;line-height:1.4}
+.stat-detail,.rule-detail{display:block;margin-top:.45rem;color:var(--muted);font-size:.925rem;font-weight:400;line-height:1.5}
+.stat dd,.count{font:400 clamp(2.5rem,5vw,4.45rem)/1 Georgia,serif;letter-spacing:-.06em;font-variant-numeric:lining-nums tabular-nums}
+.two .stat{background:#e6edd9}
+.two .stat dd{font-size:clamp(2.35rem,4vw,3.6rem)}
+.stages{padding:0;margin:0;list-style:none;counter-reset:stage}
+.stages li{counter-increment:stage}
+.stages li::before{content:counter(stage);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:#e2ebd7;font-size:.875rem;font-weight:700;margin-bottom:1.1rem}
+.stages p,.example p,.rules p{margin-top:.55rem;color:var(--muted)}
+.funnel{background:var(--forest);color:var(--paper);border-radius:1rem;padding:clamp(1.25rem,4vw,3rem)}
+.funnel .section-intro,.bar-detail{color:#d5e5d3}
+.bars{display:grid;gap:1.35rem}
+.bar-detail{max-width:46rem;margin-top:.45rem;font-size:.925rem}
+.bar-label{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:.4rem}
+.bar-label strong{font:400 1.8rem/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+.track{height:.8rem;border-radius:1rem;background:#ffffff24}
+.fill{display:block;height:100%;width:var(--width);border-radius:inherit;background:var(--mint);transform-origin:left}
+.bar:nth-child(2) .fill{background:#9bc9a0}
+.bar:nth-child(3) .fill{background:#f0d59e}
+.funnel.ready .fill{animation:grow .9s cubic-bezier(.2,.7,.25,1) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.note{margin-top:1.15rem;color:var(--muted);font-size:.9rem}
+.funnel .note{color:#d5e5d3}
+.examples-note{margin:-.65rem 0 1.25rem}
+.example{display:flex;flex-direction:column;align-items:flex-start}
+.example .company{margin:0 0 .65rem;font-size:.9rem}
+.example h3{font:400 1.6rem/1.15 Georgia,serif}
+.example .location{font-size:.9rem}
+.example-detail{margin-bottom:1.1rem}
+.stages .stage-detail{margin-top:.85rem;padding-top:.75rem;border-top:1px solid var(--line);font-size:.925rem}
+.status{margin-top:auto;border-radius:2rem;background:#e2eedc;padding:.25rem .7rem;font-size:.875rem;font-weight:700}
+.status.interview{background:#f0dfb5}
+.rules{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.rules li{padding:1rem 0;display:grid;grid-template-columns:minmax(13rem,1fr) 2fr;gap:.75rem 2rem;border-bottom:1px solid var(--line)}
+.rules p{margin:0}
+footer{padding-block:2rem;font-size:.9rem}
+footer p{max-width:64rem}
+.download{display:inline-block;margin-top:1rem;font-size:.875rem;color:var(--mint);text-underline-offset:.25em}
+.download:hover{color:var(--white)}
+@media(max-width:55rem){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:43rem){.three{grid-template-columns:1fr}.rules li{grid-template-columns:1fr}}
+@media(max-width:32rem){.wrap{width:calc(100% - 2rem)}.two,.stages{grid-template-columns:1fr}.nav a{padding-inline:.65rem}}
+
+.hero-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(16rem,1fr);align-items:center;gap:clamp(1.75rem,6vw,6rem)}
+.hero h1{font-size:clamp(3.1rem,7.2vw,7rem)}
+.hero-outcome{margin-top:1.45rem;font-size:clamp(1.25rem,2.5vw,1.7rem);font-weight:650;line-height:1.35}
+.hero .lede{margin-top:.75rem}
+.hero-panel{padding:clamp(1.15rem,3vw,2rem);border:1px solid #b0d8a55c;border-radius:1rem;background:#102e24;box-shadow:0 1rem 3rem #071d1460}
+.hero-panel div{padding:.85rem 0;border-bottom:1px solid #b0d8a540}
+.hero-panel div:first-child{padding-top:0}
+.hero-panel div:last-child{padding-bottom:0;border:0}
+.hero-panel dt{color:var(--mint);font-weight:700}
+.hero-panel dd{color:#eef1e5;font-size:.95rem;margin-top:.25rem}
+#board .dashboard{background:#e6ebdf;border:1px solid var(--line);border-radius:1rem;padding:clamp(.65rem,2.5vw,1.4rem)}
+#board .two .card{background:#d9e6ce}
+.stages.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.stages li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1rem;align-content:start}
+.stages li:nth-child(even){background:#e6edd9}
+.stages li::before{grid-row:1 / span 3;margin:0}
+.stages li h3,.stages li p{grid-column:2}
+.stages li h3{font-size:1.25rem}
+.automation-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;padding:1.1rem 1.25rem;background:#e6edd9;border-radius:.75rem;margin-bottom:1.5rem}
+.automation-legend dd{color:var(--muted);font-size:.925rem;margin-top:.4rem}
+.badge{display:inline-block;padding:.25rem .65rem;border-radius:.5rem;background:#dcebd5;color:#103a2b;font-size:.875rem;font-weight:700;line-height:1.4}
+.badge.decision{background:#f0dfb5;color:#49360f}
+.pipeline{counter-reset:pipeline;list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.pipeline li{position:relative;counter-increment:pipeline;padding:1.1rem 1.2rem 1.1rem 4.1rem;border:1px solid var(--line);border-radius:.7rem;background:var(--white)}
+.pipeline li:nth-child(even){background:#ecf0e5}
+.pipeline li::before{content:counter(pipeline);position:absolute;left:1.1rem;top:1.1rem;display:grid;place-items:center;width:2.15rem;height:2.15rem;border-radius:50%;background:var(--forest);color:var(--paper);font-weight:700}
+.step-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem 1rem;margin-bottom:.55rem}
+.pipeline p{max-width:55rem}
+.step-impact{color:var(--muted);margin-top:.25rem;font-size:.925rem}
+.automation-close{margin-top:1.2rem;padding:1rem 1.25rem;background:var(--forest);color:var(--paper);border-radius:.7rem;font-weight:650}
+@media(max-width:52rem){.hero-layout{grid-template-columns:1fr}.hero-panel{max-width:42rem}}
+@media(max-width:38rem){.stages.four,.automation-legend{grid-template-columns:1fr}}
+
+[hidden]{display:none!important}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,.stat:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.stat:hover .stat-detail,.stat:focus-visible .stat-detail,.stat:focus-within .stat-detail{color:var(--ink);text-decoration:underline;text-decoration-color:#829b79;text-underline-offset:.2em}
+.stat.is-highlighted,.stat:focus-within{border-color:#547c52;box-shadow:inset 0 0 0 1px #547c52;background:#e6edd9}
+.board-pool{display:block;margin-top:.65rem;font-size:.875rem;font-weight:700;color:var(--ink)}
+#explore{padding-top:clamp(3rem,6vw,5.5rem)}
+.explorer-tabs,.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.control{border:1px solid #829b79;border-radius:.55rem;color:var(--ink);background:var(--white);padding:.5rem .85rem;font-weight:650}
+.control:hover{background:#e6edd9}
+.control[aria-selected=true],.control[aria-pressed=true]{background:var(--forest);color:var(--paper);border-color:var(--forest)}
+.explorer-panel{padding-top:.75rem}
+.snapshot-label{margin:0 0 1rem;color:var(--mint);font-weight:700}
+.snapshot-total{margin-bottom:.85rem}
+.bar{position:relative;border:1px solid transparent;border-radius:.65rem;padding:.6rem}
+.bar:has(.bar-choice[aria-pressed=true]){border-color:var(--mint);background:#ffffff0d}
+.bar-choice{width:100%;color:inherit;border:0;background:transparent;padding:0;text-align:left}
+.bar-choice::after{content:"";position:absolute;inset:0;border-radius:.65rem}
+.bar:hover .bar-choice{text-decoration:underline;text-underline-offset:.2em}
+.selection{margin-top:1rem;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:.65rem;background:var(--white)}
+.selection p{margin-top:.3rem}
+.selection strong{display:block}
+.funnel .selection{background:#ffffff0d;border-color:#b0d8a55c;color:var(--paper)}
+.funnel .selection a{display:inline-block;margin-top:.5rem;color:var(--mint)}
+.category-card{position:relative}
+.category-hit{position:absolute;inset:0;border:0;border-radius:inherit;background:transparent;color:inherit}
+.model{margin-top:1.25rem;padding:clamp(1rem,4vw,2rem);border:2px solid #9b7839;border-radius:1rem;background:#faf0d7;color:#49360f}
+.model h3{font:400 clamp(1.75rem,4vw,2.65rem)/1.1 Georgia,serif}
+.model p{margin-top:.6rem}
+.model label{display:block;margin-top:1.2rem;font-weight:700}
+.model input{display:block;width:min(100%,34rem);margin:.65rem 0;accent-color:var(--forest)}
+.model-values{margin-top:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem}
+.model-values div{padding:.75rem;background:var(--white);border-radius:.5rem}
+.model-values dd{font-size:1.45rem;font-weight:700}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+  <div class="wrap hero-layout">
+    <div>
+    <p class="eyebrow">Portfolio case study · Snapshot as of 1 December 2026</p>
+    <h1>Automated Job <span>Search System</span></h1>
+    <p class="hero-outcome">Find verified roles and stay in control of every application.</p>
+    <p class="lede">A self-running pipeline that scans, verifies, tailors and tracks a full job search — built to keep every application honest, deduplicated and verifiable.</p>
+    <p class="meta">Daily scans · 10-minute reconciliation · One source of truth</p>
+    </div>
+    <dl class="hero-panel" aria-label="What the system delivers">
+      <div><dt>Verified opportunities</dt><dd>Direct ad links and checked role details make opportunities easier to review.</dd></div>
+      <div><dt>Application control</dt><dd>Tailored documents are prepared for review. You confirm them before submission.</dd></div>
+      <div><dt>A board that stays current</dt><dd>Two-way updates keep the board, overview spaces and records in step.</dd></div>
+    </dl>
+  </div>
+</header>
+<nav class="nav" aria-label="Case study sections">
+  <div class="wrap">
+    <a href="#board">Board</a><a href="#workflow">How it works</a><a href="#automation">Automation workflow</a><a href="#funnel">Funnel</a><a href="#categories">Categories</a><a href="#companies">Companies</a><a href="#examples">Examples</a><a href="#verification">Verification</a>
+  </div>
+</nav>
+<main id="main" class="wrap">
+  <section id="board">
+    <h2>The board at a glance</h2>
+    <p class="section-intro">The board brings opportunities, submitted applications and interviews into one place. Use the snapshot to see the size of the active search, how much was logged recently and how many employers have a checked careers link.</p>
+    <div class="dashboard">
+    <dl class="grid four">
+      <div class="card stat" id="roles-tracked" tabindex="0"><dt>Roles tracked<span class="stat-detail">Roles currently on the board across consideration, application and interview stages. This shows the overall size of the active search.</span><span class="board-pool" id="board-pool" hidden>Considering · 198 roles remain under review before applying.</span></dt><dd>297</dd></div>
+      <div class="card stat" id="applications-submitted" tabindex="0"><dt>Applications submitted<span class="stat-detail">Roles on the board where an application has already been sent. This shows which opportunities have moved beyond consideration.</span></dt><dd>96</dd></div>
+      <div class="card stat" id="interviews-in-progress" tabindex="0"><dt>Interviews in progress<span class="stat-detail">Roles that have moved to the interview stage. This shows where the hiring process is underway.</span></dt><dd>3</dd></div>
+      <div class="card stat" tabindex="0"><dt>Companies on file<span class="stat-detail">Employer records across the main list, review queue and exclusions. This shows the breadth of the employer research.</span></dt><dd>559</dd></div>
+    </dl>
+    <dl class="grid two">
+      <div class="card stat" tabindex="0"><dt>Applications logged 27 Nov – 1 Dec 2026<span class="stat-detail">Applications recorded during this specific period. This shows recent activity within a defined window.</span></dt><dd>65</dd></div>
+      <div class="card stat" tabindex="0"><dt>Employer careers pages verified with a direct URL<span class="stat-detail">Employer careers pages with a checked link that opens the page itself. These give scans a reliable place to start.</span></dt><dd>462</dd></div>
+    </dl>
+    </div>
+  </section>
+  <section id="workflow">
+    <h2>How it works</h2>
+    <p class="section-intro">The board supports each decision in the search. Scanning finds options, verification makes them easier to assess, document checks support review, and tracking shows what needs follow-up.</p>
+    <ol class="grid four stages" role="list">
+      <li class="card"><h3>Scan</h3><p>Daily scans cover SEEK, Indeed and LinkedIn, plus recruitment-agency sites and a verified list of 500+ employer careers pages. Remote boards are covered too. Each scan is deduplicated against the board before anything new is added.</p><p class="stage-detail">This finds new opportunities and avoids counting the same role twice.</p></li>
+      <li class="card"><h3>Verify</h3><p>Every role is checked before it reaches the board for a direct link to the ad, salary, location and closing date. No-salary ads are listed only with a labelled external salary reference. Roles that require a driver's licence or a security clearance are skipped.</p><p class="stage-detail">This gives the applicant enough reliable information to decide whether to proceed.</p></li>
+      <li class="card"><h3>Tailor &amp; apply</h3><p>One customised resume and one separate cover letter per role are checked against a standing rule set before you confirm them for submission. Every file attached to the board is verified by content hash before it counts as filed.</p><p class="stage-detail">This keeps each application relevant to the role and leaves a checked copy of what was filed.</p></li>
+      <li class="card"><h3>Track</h3><p>Ten-minute syncs keep the board, the record files and nine overview spaces in step. Email and platform watches catch replies, views and rejections. Rejections are removed from the board and logged with the reason. Expired roles are removed the same way.</p><p class="stage-detail">This keeps the current status in step across records and makes it easier to see what needs follow-up.</p></li>
+    </ol>
+  </section>
+  <section id="automation">
+    <h2>Automation workflow</h2>
+    <p class="section-intro">Follow a role from the daily scan to application and follow-up. The badges show where the system acts on its own and where you take the next step.</p>
+    <dl class="automation-legend">
+      <div><dt><span class="badge">Runs automatically</span></dt><dd>The system carries out this step on its own.</dd></div>
+      <div><dt><span class="badge decision">Needs your decision or confirmation</span></dt><dd>You start the application flow or confirm the documents before they are sent.</dd></div>
+    </dl>
+    <ol class="pipeline" role="list">
+      <li>
+        <div class="step-head"><h3>Discover new roles</h3><span class="badge">Runs automatically</span></div>
+        <p>Daily scans run at about 07:55 across SEEK, Indeed and LinkedIn, plus recruitment-agency sites and the verified Top 500 careers pages.</p>
+        <p class="step-impact">Checking these sources together keeps discovery consistent across job boards, agencies and employers.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Remove duplicates and verify listings</h3><span class="badge">Runs automatically</span></div>
+        <p>Each scan is deduplicated against the board. Every role is checked for a direct ad link, salary, location and closing date before it reaches the board.</p>
+        <p class="step-impact">The board stays easier to review because each role appears once and its key details have been checked.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Prepare and check the documents</h3><span class="badge">Runs automatically</span></div>
+        <p>One customised resume and one separate cover letter are prepared per role and checked against a standing rule set. Every file attached to the board is verified by content hash, a fingerprint of the file’s contents.</p>
+        <p class="step-impact">The applicant receives role-specific documents, and the system checks that the saved attachments match their source files.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Confirm before submitting</h3><span class="badge decision">Needs your decision or confirmation</span></div>
+        <p>Submission happens only after you confirm the documents.</p>
+        <p class="step-impact">This gives you the final say over what is sent.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Synchronise the records</h3><span class="badge">Runs automatically</span></div>
+        <p>Ten-minute two-way syncs keep the board, the record files and nine overview spaces in step.</p>
+        <p class="step-impact">Changes can flow back to the records, so an edit made in an overview carries through to later syncs.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Watch for employer activity</h3><span class="badge">Runs automatically</span></div>
+        <p>Email and platform watches run every 10 minutes and catch replies, employer views and rejections.</p>
+        <p class="step-impact">These signals help you see where there has been activity and where follow-up may be needed.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Clear closed opportunities</h3><span class="badge">Runs automatically</span></div>
+        <p>Rejections are removed from the board and logged with the reason. Expired roles are removed the same way.</p>
+        <p class="step-impact">The active board stays focused on opportunities that are still open or in progress.</p>
+      </li>
+      <li>
+        <div class="step-head"><h3>Start from any board card</h3><span class="badge decision">Needs your decision or confirmation</span></div>
+        <p>The Apply button on any board card starts the same flow. The system prepares tailored documents, waits for your confirmation, then submits. You start the flow and confirm the documents.</p>
+        <p class="step-impact">Starting from a card gives you the same review and confirmation gate.</p>
+      </li>
+    </ol>
+    <p class="automation-close">Automation handles scanning, checking and syncing. Every application requires your confirmation before it is submitted.</p>
+  </section>
+  <div id="explore">
+    <h2>Explore the board</h2>
+    <p class="section-intro">Switch between stages, role categories and employer records to explore the verified snapshot.</p>
+    <div class="explorer-tabs" role="tablist" aria-label="Explore the board" hidden>
+      <button class="control" type="button" id="tab-funnel" role="tab" aria-controls="funnel" aria-selected="true">Funnel</button>
+      <button class="control" type="button" id="tab-categories" role="tab" aria-controls="categories" aria-selected="false" tabindex="-1">Categories</button>
+      <button class="control" type="button" id="tab-companies" role="tab" aria-controls="companies" aria-selected="false" tabindex="-1">Companies</button>
+    </div>
+  <section id="funnel" class="explorer-panel" role="tabpanel" aria-labelledby="tab-funnel" tabindex="0">
+    <div class="funnel">
+      <h2>The funnel</h2>
+    <p class="section-intro">The funnel shows where roles sit on the board at the snapshot date. It helps distinguish opportunities still being weighed from applications that have already moved forward.</p>
+      <p class="snapshot-label">Real snapshot — live board totals on 1 December 2026</p>
+      <p class="snapshot-total">Total roles tracked <strong>297</strong></p>
+      <div class="bars">
+        <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="considering" data-board="roles-tracked" aria-pressed="false" aria-controls="stage-detail">Considering <strong>198</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 198 / 198)"></span></div><p class="bar-detail">Roles saved for review before an application is sent. This shows the pool of opportunities still open for a decision.</p></div>
+        <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="applied" data-board="applications-submitted" aria-pressed="false" aria-controls="stage-detail">Applied <strong>96</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 96 / 198)"></span></div><p class="bar-detail">Roles with a submitted application that are still at the application stage. This shows which roles may need follow-up.</p></div>
+        <div class="bar"><button class="bar-label bar-choice" type="button" data-stage="interview" data-board="interviews-in-progress" aria-pressed="false" aria-controls="stage-detail">Interview <strong>3</strong></button><div class="track" aria-hidden="true"><span class="fill" style="--width:calc(100% * 3 / 198)"></span></div><p class="bar-detail">Roles that have advanced to interviews. This shows where attention has shifted to the next step in hiring.</p></div>
+      </div>
+      <div class="selection" id="stage-detail" hidden>
+        <div aria-live="polite"><strong></strong><p></p></div>
+        <a href="#board">See the highlighted board figure</a>
+      </div>
+      <p class="note">Bars are scaled to the largest group. Counts are the live board totals on 1 December 2026.</p>
+    </div>
+    <div class="model" hidden>
+      <h3>Modelled — not real</h3>
+      <p>What if roles move from Considering to Applied? This model shifts roles between those groups, keeps interviews unchanged and keeps the total at 297.</p>
+      <label for="move-roles">What-if: move roles from Considering to Applied</label>
+      <input type="range" id="move-roles" min="0" max="198" value="0">
+      <p>Roles moved <span id="model-moved"></span></p>
+      <dl class="model-values" aria-live="polite">
+        <div><dt>Considering</dt><dd><output id="model-considering" for="move-roles"></output></dd></div>
+        <div><dt>Applied</dt><dd><output id="model-applied" for="move-roles"></output></dd></div>
+        <div><dt>Interview</dt><dd><output id="model-interview" for="move-roles"></output></dd></div>
+        <div><dt>Total roles</dt><dd><output id="model-total" for="move-roles"></output></dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="categories" class="explorer-panel" role="tabpanel" aria-labelledby="tab-categories" tabindex="0">
+    <h2>What the board tracks</h2>
+    <p class="section-intro">Roles are grouped by type of work. The breakdown shows where the search is concentrated and which other kinds of work it covers.</p>
+    <dl class="grid four">
+      <div class="card stat category-card" tabindex="0"><dt>Business &amp; Data Analysis<span class="stat-detail">Roles centred on analysing data or business needs to support decisions. This shows the largest area of focus.</span></dt><dd>167</dd></div>
+      <div class="card stat category-card" tabindex="0"><dt>Operations &amp; Administration<span class="stat-detail">Roles involving day-to-day processes, coordination or administration. This shows the reach of the search into operational work.</span></dt><dd>75</dd></div>
+      <div class="card stat category-card" tabindex="0"><dt>Logistics<span class="stat-detail">Roles focused on how goods move or how that movement is coordinated. This shows the search’s coverage of logistics work.</span></dt><dd>38</dd></div>
+      <div class="card stat category-card" tabindex="0"><dt>AI Automation<span class="stat-detail">Roles focused on using AI to automate work. This shows the search’s coverage of automation-focused opportunities.</span></dt><dd>17</dd></div>
+    </dl>
+    <div class="selection" id="category-detail" aria-live="polite" hidden><strong></strong><p></p></div>
+  </section>
+  <section id="companies" class="explorer-panel" role="tabpanel" aria-labelledby="tab-companies" tabindex="0">
+    <h2>The companies list</h2>
+    <p class="section-intro">The companies list records which employers are included, which are being reviewed and which are excluded. Verified careers links make future scans easier to check.</p>
+    <dl class="grid four">
+      <div class="card stat" tabindex="0"><dt>Main list<span class="stat-detail">Employers kept on the main list for regular checks. This gives the search a defined set of employers to revisit.</span></dt><dd>500</dd></div>
+      <div class="card stat" tabindex="0"><dt>Careers pages verified<span class="stat-detail">Employer careers pages with a checked direct link. This shows how much of the list can be scanned through known destinations.</span></dt><dd>462</dd></div>
+      <div class="card stat" tabindex="0"><dt>Candidates under review<span class="stat-detail">Potential additions to the companies list still being assessed. Keeping them under review makes it clear which employers have yet to be added.</span></dt><dd>29</dd></div>
+      <div class="card stat" tabindex="0"><dt>Excluded (New Zealand)<span class="stat-detail">New Zealand employers marked as excluded. Recording that decision helps avoid reviewing the same employers again.</span></dt><dd>30</dd></div>
+    </dl>
+    <p class="note">Every change to the list re-syncs to the board, deduplicated, verified URLs only — never guessed.</p>
+  </section>
+  </div>
+  <section id="examples">
+    <h2>Example entries</h2>
+    <p class="section-intro">These entries show what an opportunity looks like on the board. Each records the role, work arrangements and current status so the next action is easy to understand.</p>
+    <p class="note examples-note">Company names are anonymised in this showcase; statuses and role types are real.</p>
+    <div class="filters" role="group" aria-label="Filter examples by status" hidden>
+      <button class="control" type="button" aria-pressed="true">All</button>
+      <button class="control" type="button" aria-pressed="false">Applied</button>
+      <button class="control" type="button" aria-pressed="false">Interview</button>
+    </div>
+    <p class="note" id="filter-report" role="status"></p>
+    <div class="grid three">
+      <article class="card example"><p class="company">Global professional services firm</p><h3>Data &amp; AI Consultant</h3><p class="location">Sydney, Hybrid, Full-time</p><p class="example-detail">An applied entry for a hybrid consulting role. It shows how the board records a work arrangement alongside a submitted application.</p><span class="status">Applied</span></article>
+      <article class="card example"><p class="company">ASX-listed infrastructure group</p><h3>Data &amp; AI Product Analyst</h3><p class="location">Sydney, Full-time</p><p class="example-detail">An applied entry for a product analysis role. It shows how the board distinguishes this opportunity from other data and AI roles at the same stage.</p><span class="status">Applied</span></article>
+      <article class="card example"><p class="company">AI transformation consultancy</p><h3>Delivery Consultant</h3><p class="location">Sydney, Full-time</p><p class="example-detail">An interview-stage entry for a delivery role. It shows where the board records that a role has moved forward in the hiring process.</p><span class="status interview">Interview</span></article>
+    </div>
+  </section>
+  <section id="verification">
+    <h2>Verification discipline</h2>
+    <p class="section-intro">These rules make the board easier to audit. They show how the system checks job ads, keeps supporting files reliable and preserves manual updates.</p>
+    <ul class="rules">
+      <li><h3>Direct ad link, always</h3><p>Every role needs a link to the ad page itself, never a search page.<span class="rule-detail">Anyone reviewing the entry can open the listing directly and check the details.</span></p></li>
+      <li><h3>Verify before reporting</h3><p>Worker and sync reports are re-checked against live sources and the actual stored bytes before anything is acted on or reported.<span class="rule-detail">This keeps decisions and updates grounded in what the source and stored record actually show.</span></p></li>
+      <li><h3>Attachments by hash</h3><p>A file counts as filed only when the stored copy's hash matches the source.<span class="rule-detail">Matching fingerprints confirm that the saved file has the same contents as the original.</span></p></li>
+      <li><h3>Label the source</h3><p>Ad-stated salary and external salary references are never mixed up.<span class="rule-detail">Readers can tell what the employer published and what came from a separate reference.</span></p></li>
+      <li><h3>One change, one place</h3><p>A manual edit in any overview space syncs back to the records, so a later sync never overwrites it.<span class="rule-detail">A correction made in an overview is carried into the records and stays in place when the system syncs again.</span></p></li>
+    </ul>
+  </section>
+</main>
+<footer><p class="wrap">Automated Job Search System — portfolio case study. Snapshot as of 1 December 2026. Company names are anonymised and no personal information is published on this page. Figures are live board totals on the snapshot date.</p><div class="wrap"><a class="download" href="./index.html" download="index.html">Download index.html</a></div></footer>
+<script>
+const funnel = document.querySelector('.funnel');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    funnel.classList.add('ready');
+    observer.disconnect();
+  }, { threshold: 0.25 });
+  observer.observe(funnel);
+}
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function showTab(selected) {
+  tabs.forEach(tab => {
+    const active = tab === selected;
+    tab.setAttribute('aria-selected', active);
+    tab.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(tab.getAttribute('aria-controls'));
+    panel.hidden = !active;
+  });
+}
+function followExplorerLink() {
+  const tab = tabs.find(item => '#' + item.getAttribute('aria-controls') === location.hash);
+  if (tab) showTab(tab);
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showTab(tab));
+  tab.addEventListener('keydown', event => {
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    showTab(tabs[next]);
+    tabs[next].focus();
+  });
+});
+document.querySelectorAll('.nav a').forEach(link => {
+  link.addEventListener('click', () => {
+    const tab = tabs.find(item => '#' + item.getAttribute('aria-controls') === link.hash);
+    if (tab) showTab(tab);
+  });
+});
+window.addEventListener('hashchange', followExplorerLink);
+showTab(tabs[0]);
+followExplorerLink();
+document.querySelector('.explorer-tabs').hidden = false;
+
+function selectDetail(buttons, detail, describe) {
+  buttons.forEach(button => button.addEventListener('click', () => {
+    buttons.forEach(item => item.setAttribute('aria-pressed', item === button));
+    describe(button);
+    detail.hidden = false;
+  }));
+}
+
+const bars = [...document.querySelectorAll('.bar-choice')];
+const stageDetail = document.getElementById('stage-detail');
+const boardPool = document.getElementById('board-pool');
+const boardTargets = bars.map(button => document.getElementById(button.dataset.board));
+selectDetail(bars, stageDetail, button => {
+  const target = document.getElementById(button.dataset.board);
+  boardTargets.forEach(card => card.classList.toggle('is-highlighted', card === target));
+  boardPool.hidden = target.id !== 'roles-tracked';
+  stageDetail.querySelector('strong').textContent = button.textContent.trim();
+  stageDetail.querySelector('p').textContent = button.closest('.bar').querySelector('.bar-detail').textContent;
+  const link = stageDetail.querySelector('a');
+  link.href = '#' + target.id;
+  link.textContent = target.id === 'roles-tracked' ? 'See the remaining pool on the board' : 'See the highlighted board figure';
+});
+
+const categoryDetail = document.getElementById('category-detail');
+const categoryButtons = [...document.querySelectorAll('.category-card')].map(card => {
+  card.removeAttribute('tabindex');
+  const label = card.querySelector('dt').firstChild.textContent;
+  const value = card.querySelector('dd').textContent;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'category-hit';
+  button.setAttribute('aria-label', label + ', ' + value);
+  button.setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-controls', 'category-detail');
+  card.append(button);
+  return button;
+});
+selectDetail(categoryButtons, categoryDetail, button => {
+  categoryButtons.forEach(item => item.parentElement.classList.toggle('is-highlighted', item === button));
+  categoryDetail.querySelector('strong').textContent = button.getAttribute('aria-label');
+  categoryDetail.querySelector('p').textContent = button.parentElement.querySelector('.stat-detail').textContent;
+});
+
+const filters = [...document.querySelectorAll('.filters button')];
+const examples = [...document.querySelectorAll('.example')];
+filters.forEach(button => button.addEventListener('click', () => {
+  const status = button.textContent;
+  filters.forEach(item => item.setAttribute('aria-pressed', item === button));
+  examples.forEach(card => {
+    card.hidden = status !== 'All' && card.querySelector('.status').textContent !== status;
+  });
+  document.getElementById('filter-report').textContent = status === 'All'
+    ? 'Showing all example entries.' : 'Showing ' + status.toLowerCase() + ' example entries.';
+}));
+document.querySelector('.filters').hidden = false;
+
+const counts = Object.fromEntries(bars.map(button => [button.dataset.stage, Number(button.querySelector('strong').textContent)]));
+const slider = document.getElementById('move-roles');
+slider.max = counts.considering;
+function model() {
+  const moved = slider.valueAsNumber;
+  document.getElementById('model-moved').textContent = moved;
+  document.getElementById('model-considering').textContent = counts.considering - moved;
+  document.getElementById('model-applied').textContent = counts.applied + moved;
+  document.getElementById('model-interview').textContent = counts.interview;
+  document.getElementById('model-total').textContent = counts.considering + counts.applied + counts.interview;
+  slider.setAttribute('aria-valuetext', moved + ' roles moved from Considering to Applied in the model');
+}
+slider.addEventListener('input', model);
+model();
+document.querySelector('.model').hidden = false;
+</script>
+</body>
+</html>
