@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruiter view | Automated Job Search System</title>
+<style>
+:root{--violet:#6d28d9;--deep:#5b21b6;--ink:#211833;--muted:#62596d;--line:#e6dfed;--pale:#f7f2ff;--serif:Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:white;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+nav{border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.875rem}
+.mark{width:26px;height:26px;border-radius:8px;background:var(--violet);display:grid;place-items:center;color:white;font:700 17px var(--serif)}
+a{color:var(--deep);font-weight:650;text-underline-offset:4px;font-size:.875rem}
+header{background:linear-gradient(125deg,#faf7ff,#fff 73%);border-bottom:1px solid var(--line);padding:42px 0 30px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif);font-weight:normal}
+h1{font-size:clamp(2.8rem,7vw,4.75rem);line-height:1.06;letter-spacing:-.055em}
+.snapshot{margin:19px 0 13px;color:var(--muted);font-size:.875rem;font-weight:650}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0}
+.kpis div{display:flex;flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:5px;background:white;border:1px solid var(--line);border-radius:14px;padding:16px 19px}
+dt{font-size:.875rem;color:var(--muted)}
+dd{margin:0;font:2.65rem/1 var(--serif);color:var(--violet)}
+main{padding-block:32px 56px}
+h2{font-size:clamp(1.55rem,4vw,2.2rem);letter-spacing:-.025em;line-height:1.16}
+.note{margin-top:7px;color:var(--muted)}
+.controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin:22px 0 17px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button,input{font:inherit}
+button{cursor:pointer}
+.filters button,.actions button,.close{background:white;color:var(--deep);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:.875rem;font-weight:650}
+.filters button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+button:hover,.card:hover{border-color:var(--violet)}
+input{width:min(100%,320px);min-height:42px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:16px 17px;background:white;box-shadow:0 2px 5px #35204d07}
+.card-top{display:flex;align-items:flex-start;gap:13px}
+.avatar{width:43px;height:43px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--pale);color:var(--deep);font-weight:750;font-size:.875rem}
+.identity{flex:1;min-width:0}
+.name{padding:0;border:0;background:none;color:var(--ink);font-size:1.05rem;font-weight:750;text-align:left}
+.name:hover{text-decoration:underline}
+.role{font-size:.9rem;color:var(--muted)}
+.badge{border-radius:100px;background:#eee9f5;color:#504062;padding:4px 9px;font-size:.875rem;font-weight:650;white-space:nowrap}
+.Viewed{background:#e9f1fa;color:#234e7a}
+.Shortlisted{background:#f0e7ff;color:var(--deep)}
+.Interview{background:#def4ec;color:#145c47}
+.meta{margin-top:12px;display:flex;gap:5px 15px;flex-wrap:wrap;color:var(--muted);font-size:.875rem}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions button{background:#fbf8ff}
+.empty{padding:25px;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;height:100%;max-height:100%;width:min(560px,100%);max-width:100%;border:0;border-left:1px solid var(--line);padding:25px;color:var(--ink);box-shadow:-12px 0 60px #29164130;overflow:auto}
+dialog::backdrop{background:#20143566}
+body:has(dialog[open]){overflow:hidden}
+.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.document{padding:17px 19px;border:1px solid var(--line);border-radius:12px;margin-bottom:13px;background:#fcfaff}
+.document h3{font-size:1rem;margin-bottom:8px;color:var(--deep)}
+.document ul{margin:9px 0 0;padding-left:21px}
+@media(max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:400px){.wrap{width:calc(100% - 28px)}.card-top{flex-wrap:wrap}.identity{flex-basis:70%}}
+footer{border-top:1px solid var(--line);padding-block:20px}
+</style>
+</head>
+<body>
+<nav aria-label="Showcase"><div class="wrap"><span class="brand"><span class="mark" aria-hidden="true">R</span>Automated Job Search System</span><a href="https://automated-job-search-case-study.racingoleander32.chatgpt.site/">Back to the job-seeker view</a></div></nav>
+<header><div class="wrap">
+<h1>Recruiter view</h1>
+<p class="snapshot" id="snapshot">Snapshot as of 1 December 2026 — verified aggregate figures</p>
+<dl class="kpis" aria-labelledby="snapshot">
+<div><dt>Applications submitted</dt><dd>96</dd></div>
+<div><dt>In interview</dt><dd>3</dd></div>
+<div><dt>Roles tracked</dt><dd>297</dd></div>
+<div><dt>Companies on file</dt><dd>559</dd></div>
+</dl>
+</div></header>
+<main class="wrap">
+<h2>Sample candidates — illustrative, fictional names and details</h2>
+<p class="note">All role titles are simulated and fictional.</p>
+<p class="note">The 8 sample candidates below are illustrative only and do not represent the full applicant list.</p>
+<div class="controls">
+<div class="filters" role="group" aria-label="Application stage">
+<button type="button" aria-pressed="true">All</button>
+<button type="button" aria-pressed="false">Applied</button>
+<button type="button" aria-pressed="false">Viewed</button>
+<button type="button" aria-pressed="false">Shortlisted</button>
+<button type="button" aria-pressed="false">Interview</button>
+</div>
+<input id="search" type="search" aria-label="Search by name, target role or role category" placeholder="Search name, role or category">
+</div>
+<div id="cards" class="grid"></div>
+<div role="status"><p class="empty" id="empty" hidden>No candidates match your search.</p></div>
+</main>
+<footer><div class="wrap"><a href="./recruiter-view.html" download="recruiter-view.html">Download recruiter-view.html</a></div></footer>
+<dialog aria-labelledby="candidate-name">
+<div class="panel-head"><div><h2 id="candidate-name"></h2><p id="candidate-role" class="note"></p></div><button class="close" type="button" autofocus>Close</button></div>
+<section class="document" id="resume" tabindex="-1"><h3>Sample resume — fictional</h3><p id="summary"></p><ul id="highlights"></ul></section>
+<section class="document" id="letter" tabindex="-1"><h3>Sample cover letter — fictional</h3><p id="letter-text"></p></section>
+</dialog>
+<script>
+const candidates = [
+  ["Amelia Hart", "Insights Analyst", "Business & Data Analysis", "Applied", "28 Nov 2026",
+    "Compares business trends across datasets and investigates changes in performance. Summarises findings for teams deciding which questions to explore next.",
+    ["Trend analysis", "Data validation", "Findings summaries"],
+    "I enjoy asking questions that help teams understand changes in performance. I use evidence from several sources to test possible explanations. I would bring clear written summaries to your planning discussions."],
+  ["Daniel Okafor", "Process Analyst", "Operations & Administration", "Viewed", "27 Nov 2026",
+    "Maps how requests move between teams and examines where handoffs slow down. Documents current practices and helps teams evaluate proposed changes.",
+    ["Process mapping", "Handoff analysis", "Procedure documentation"],
+    "I enjoy finding out where day-to-day processes become difficult to follow. I speak with the people who do the work and document what I learn. I would help your team evaluate small changes before adopting them more widely."],
+  ["Priya Nair", "Supply Chain Analyst", "Logistics", "Shortlisted", "26 Nov 2026",
+    "Reviews inventory and inbound order data to identify supply risks. Compares demand with supplier lead times and explains exceptions to planning teams.",
+    ["Inventory analysis", "Supplier lead-time review", "Demand comparison"],
+    "I am interested in how supplier lead times affect inventory decisions. I use order and stock data to flag emerging gaps. I would help your planning team understand which exceptions need attention."],
+  ["Samuel Reyes", "Automation Analyst", "AI Automation", "Interview", "25 Nov 2026",
+    "Reviews manual workflows for tasks that can be automated. Tests prototypes against common exceptions and records where human review is needed.",
+    ["Workflow assessment", "Exception testing", "Review checkpoints"],
+    "I enjoy assessing which repetitive tasks are good candidates for automation. I test proposed workflows with representative examples and document their limits. I would help your team decide where a review step adds value."],
+  ["Grace Whitfield", "Reporting Analyst", "Business & Data Analysis", "Shortlisted", "24 Nov 2026",
+    "Maintains recurring reports and checks source data before publication. Documents metric definitions so colleagues can interpret changes consistently.",
+    ["Recurring reports", "Source reconciliation", "Metric definitions"],
+    "I enjoy making recurring reports easy to read and consistent over time. I check source records and investigate unexpected changes before publishing. I would help your team maintain reports that colleagues can use with confidence."],
+  ["Liam Donovan", "Customer Success Analyst", "Operations & Administration", "Applied", "28 Nov 2026",
+    "Reviews onboarding progress and support feedback to find recurring customer problems. Summarises patterns for teams responsible for follow-up and service improvements.",
+    ["Onboarding analysis", "Feedback themes", "Service reporting"],
+    "I am interested in using onboarding and support data to improve the customer experience. I look for recurring issues and explain how they affect customers. I would help your team prioritise follow-up using those findings."],
+  ["Sofia Marchetti", "Logistics Analyst", "Logistics", "Viewed", "27 Nov 2026",
+    "Analyses shipment records to understand delays and delivery exceptions. Compares carrier performance and shares findings with dispatch and warehouse teams.",
+    ["Shipment analysis", "Carrier performance review", "Delivery exception reporting"],
+    "I enjoy investigating where shipments fall behind schedule. I compare dispatch and carrier records to identify recurring causes. I would help your team use those findings in daily planning."],
+  ["Noah Bennett", "AI Workflow Analyst", "AI Automation", "Interview", "26 Nov 2026",
+    "Evaluates how AI outputs move through review and approval workflows. Uses sample cases to trace errors and document where reviewers need more context.",
+    ["Evaluation case design", "Output review", "Workflow monitoring"],
+    "I am interested in how teams review AI-generated outputs in everyday workflows. I use representative cases to identify recurring errors and gaps in reviewer guidance. I would help your team improve those workflows as new issues emerge."]
+];
+const cards = document.querySelector("#cards");
+const search = document.querySelector("#search");
+const empty = document.querySelector("#empty");
+const filters = [...document.querySelectorAll(".filters button")];
+const panel = document.querySelector("dialog");
+let stage = "All";
+let trigger;
+
+function showDetails(candidate, section, opener) {
+  const [name, role, category, , , summary, highlights, letter] = candidate;
+  trigger = opener;
+  document.querySelector("#candidate-name").textContent = name;
+  document.querySelector("#candidate-role").textContent = role + " · " + category;
+  document.querySelector("#summary").textContent = summary;
+  document.querySelector("#highlights").innerHTML = highlights.map(item => "<li>" + item + "</li>").join("");
+  document.querySelector("#letter-text").textContent = letter;
+  panel.showModal();
+  if (section) document.querySelector("#" + section).focus();
+}
+
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const matches = candidates.filter(([name, role, category, candidateStage]) =>
+    (stage === "All" || candidateStage === stage) &&
+    [name, role, category].some(value => value.toLowerCase().includes(query))
+  );
+  cards.replaceChildren();
+  for (const candidate of matches) {
+    const [name, role, category, candidateStage, date] = candidate;
+    const initials = name.split(" ").map(part => part[0]).join("");
+    const card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML = '<div class="card-top"><span class="avatar" aria-hidden="true">' + initials +
+      '</span><div class="identity"><h3><button type="button" class="name">' + name +
+      '</button></h3><p class="role">' + role + '</p></div><span class="badge ' + candidateStage +
+      '">' + candidateStage + '</span></div><div class="meta"><span>' + category +
+      '</span><span>Applied ' + date + '</span></div><div class="actions"><button type="button" data-section="resume">View resume</button><button type="button" data-section="letter">View cover letter</button></div>';
+    card.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      showDetails(candidate, button?.dataset.section, button || card.querySelector(".name"));
+    });
+    cards.append(card);
+  }
+  empty.hidden = matches.length > 0;
+}
+
+for (const filter of filters) {
+  filter.addEventListener("click", () => {
+    stage = filter.textContent;
+    for (const button of filters) button.setAttribute("aria-pressed", button === filter);
+    render();
+  });
+}
+search.addEventListener("input", render);
+panel.querySelector(".close").addEventListener("click", () => panel.close());
+panel.addEventListener("close", () => trigger?.focus());
+render();
+</script>
+</body>
+</html>
