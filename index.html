@@ -256,6 +256,14 @@ rect[class*=series]{fill:var(--series)}
 }
 @media(max-width:45rem){.chart-layout{grid-template-columns:1fr}#board .dashboard .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:27rem){#board .dashboard .grid{grid-template-columns:1fr}.pipeline{padding-left:1.1rem}.pipeline li::before{left:-2.3rem}.chart{padding:.75rem}}
+.board-mockup-box{padding:clamp(1rem,3vw,2rem);border:1px solid #e5deed;border-radius:.85rem;background:#fff;box-shadow:0 10px 32px #351e570d}
+.board-mockup-box h2{margin-bottom:1.15rem}
+.mock-job{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;background:var(--band)}
+.mock-job p{color:var(--muted);font-size:.88rem;line-height:1.45}
+.mock-job h3{font-size:1.13rem}
+.mock-job .mock-employer{color:var(--plum);font-weight:650}
+.mock-job .mock-category{font-weight:650}
+.mock-job .mock-closing{margin-bottom:.55rem}
 </style>
 </head>
 <body>
@@ -456,6 +464,62 @@ rect[class*=series]{fill:var(--series)}
 </figure>
   </section>
   </div>
+  <section id="board-mockup" aria-labelledby="board-mockup-title">
+    <div class="board-mockup-box">
+      <h2 id="board-mockup-title">What the board looks like</h2>
+      <div class="grid three">
+        <article class="card mock-job">
+          <p class="mock-employer">Global professional services firm</p>
+          <h3>Data &amp; AI Consultant</h3>
+          <p>Sydney, Hybrid, Full-time</p>
+          <p class="mock-category">Business &amp; Data Analysis</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Applied</span>
+        </article>
+        <article class="card mock-job">
+          <p class="mock-employer">ASX-listed infrastructure group</p>
+          <h3>Data &amp; AI Product Analyst</h3>
+          <p>Sydney, Full-time</p>
+          <p class="mock-category">Business &amp; Data Analysis</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Applied</span>
+        </article>
+        <article class="card mock-job">
+          <p class="mock-employer">AI transformation consultancy</p>
+          <h3>Delivery Consultant</h3>
+          <p>Sydney, Full-time</p>
+          <p class="mock-category">Operations &amp; Administration</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Interview</span>
+        </article>
+        <article class="card mock-job">
+          <p class="mock-employer">National logistics operator</p>
+          <h3>Logistics Coordinator</h3>
+          <p>Sydney, Full-time</p>
+          <p class="mock-category">Logistics</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Considering</span>
+        </article>
+        <article class="card mock-job">
+          <p class="mock-employer">Australian technology employer</p>
+          <h3>AI Automation Specialist</h3>
+          <p>Sydney, Hybrid, Full-time</p>
+          <p class="mock-category">AI Automation</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Considering</span>
+        </article>
+        <article class="card mock-job">
+          <p class="mock-employer">National operations employer</p>
+          <h3>Operations Administrator</h3>
+          <p>Sydney, Full-time</p>
+          <p class="mock-category">Operations &amp; Administration</p>
+          <p class="mock-closing">Closing date: as listed in the verified ad</p>
+          <span class="status">Considering</span>
+        </article>
+      </div>
+      <p class="note">This is a mock-up of the board layout with anonymised entries. Real company names are not shown. The counts are the live board totals on 1 December 2026: 297 roles in total — 198 Considering, 96 Applied and 3 Interview.</p>
+    </div>
+  </section>
   <section id="examples" tabindex="-1">
     <h2>Example entries</h2>
     <p class="section-intro">These entries show what an opportunity looks like on the board. Each records the role, work arrangements and current status so the next action is easy to understand.</p>
